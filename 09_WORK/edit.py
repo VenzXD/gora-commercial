@@ -71,23 +71,23 @@ def shots():
      # VO1
      (v0+3.5,    dict(s='DJI_20261001131420_0001', i=90, cy=.55, cy2=.47)),
      (v0+6.5,    dict(s='A75_C2242', i=1, cy=.30, cy2=.38)),
-     (v0+9.5,    dict(s='A75_C2243', i=2, cy=.45, cy2=.52)),
-     (v0+13.0,   dict(s='DJI_20261001141119_0005', i=4, cy=.5, cy2=.42)),
+     (v0+9.5,    dict(s='A75_C2243', i=4.5, cy=.45, cy2=.52)),
+     (v0+13.0,   dict(s='A75_C2270', i=1.5, cy=.45, cy2=.38)),          # installation rig (producer)
      (s0,        dict(s='A75_C2238', i=.5, cy=.42, cy2=.36)),
      # SB1
      (s0+7.0,    dict(s='INT')),
-     (s0+12.2,   dict(s='C3716', i=1, cx=.42, V=dict(s='C3732', i=.3, sp=.8))),
+     (s0+12.2,   dict(s='C3716', i=9.5, cx=.42, V=dict(s='C3732', i=.3, sp=.8))),
      (s0+15.6,   dict(s='A75_C2263', i=.5, cy=.35, cy2=.45)),
-     (s0+18.8,   dict(s='A75_C2246', i=1, cy=.40, cy2=.30)),
+     (s0+18.8,   dict(s='A75_C2246', i=4.5, cy=.40, cy2=.30)),
      (s0+24.2,   dict(s='INT')),
-     (s0+27.5,   dict(s='C3711', i=4, cx=.42, V=dict(s='C3733', i=.3, sp=.8))),
-     (s0+31.3,   dict(s='C3721', i=1, cx=.5, V=dict(s='C3734', i=.3, sp=.8))),
+     (s0+27.5,   dict(s='C3711', i=4, cx=.42, V=dict(s='C3736', i=.3, sp=.8))),
+     (s0+31.3,   dict(s='C3719', i=2, cx=.45, V=dict(s='C3734', i=.3, sp=.8))),   # wide demo of the retractable roof
      (s0+40.5,   dict(s='INT')),
      (s0+44.3,   dict(s='A75_C2256', i=1, cy=.40, cy2=.48)),
      (v1,        dict(s='A75_C2261', i=1.5, cy=.55, cy2=.48)),
      # VO2: retractable greenhouses
-     (v1+3.75,   dict(s='A75_C2241', i=1, cy=.35, cy2=.45)),
-     (v1+7.35,   dict(s='A75_C2240', i=2, cy=.40, cy2=.32)),
+     (v1+3.75,   dict(s='A75_C2241', i=3.75, cy=.35, cy2=.45)),
+     (v1+7.35,   dict(s='A75_C2240', i=5.25, cy=.40, cy2=.32)),
      (s1,        dict(s='A75_C2260', i=1.5, cy=.55, cy2=.62)),
      # SB2
      (s1+6.25,   dict(s='INT')),
@@ -97,31 +97,31 @@ def shots():
      (s1+21.25,  dict(s='A75_C2245', i=.5, cy=.38, cy2=.30)),
      (s1+28.25,  dict(s='INT')),
      (s1+31.75,  dict(s='A75_C2262', i=.5, cy=.45, cy2=.38)),
-     (s1+35.25,  dict(s='A75_C2253', i=2, cy=.40, cy2=.48)),
+     (s1+35.25,  dict(s='A75_C2255', i=1, cy=.50, cy2=.42)),            # wide rows (variety)
      (s1+38.75,  dict(s='DJI_20261001140516_0003', i=250, cy=.5, cy2=.42)),
      (s1+46.25,  dict(s='INT')),
      (s1+49.75,  dict(s='A75_C2252', i=1, cy=.45, cy2=.38)),
      (s1+56.25,  dict(s='INT')),
      (s1+60.25,  dict(s='DJI_20261001131420_0001', i=20, cy=.5, cy2=.58)),
-     (s1+63.75,  dict(s='DJI_20261001131744_0002', i=20, cy=.5, cy2=.42)),
+     (s1+63.75,  dict(s='DJI_20261001131744_0002', i=22.5, cy=.5, cy2=.42)),
      (s1+67.25,  dict(s='DJI_20261001131744_0002', i=85, cy=.45, cy2=.38)),
      (v2,        dict(s='INT')),
      # VO3: integrated equipment + warranty/service
-     (v2+3.5,    dict(s='A75_C2264', i=1, cy=.35, cy2=.45)),
+     (v2+3.5,    dict(s='A75_C2264', i=3.75, cy=.35, cy2=.45)),
      (v2+7.0,    dict(s='A75_C2236', i=1, cy=.62, cy2=.55)),
-     (v2+10.5,   dict(s='C3707', i=.5, cx=.5, V=dict(s='A75_C2277', i=.5))),
+     (v2+10.5,   dict(s='A75_C2268', i=8, cy=.45, cy2=.40, V=dict(s='A75_C2277', i=3.75))),   # with the installation rig
      (v2+13.7,   dict(s='A75_C2273', i=1, cy=.55, cy2=.48)),
      (s2,        dict(s='A75_C2271', i=1, cy=.45, cy2=.52)),
      # SB3: price
      (s2+7.6,    dict(s='INT')),
-     (s2+11.6,   dict(s='A75_C2259', i=1, cy=.45, cy2=.52)),
+     (s2+11.6,   dict(s='A75_C2279', i=8.2, cy=.50, cy2=.50)),           # orchard under the system (slider move)
      (s2+19.1,   dict(s='INT')),
      (s2+22.7,   dict(s='A75_C2237', i=1, cy=.35, cy2=.42)),
      (s2+26.3,   dict(s='A75_C2239', i=1, cy=.45, cy2=.38)),
      (v3,        dict(s='INT')),
      # OUTRO
      (v3+4.0,    dict(s='DJI_20261001141119_0005', i=25, cy=.5, cy2=.58)),
-     (e0,        dict(s='DJI_20261001155551_0006', i=40, cy=.5, cy2=.42)),
+     (e0,        dict(s='DJI_20261001155551_0006', i=33, cy=.5, cy2=.42)),
      # END CARD
      (TOTAL,     dict(s='DJI_20261001140516_0003', i=160, cy=.5, cy2=.46, blur=True)),
     ]

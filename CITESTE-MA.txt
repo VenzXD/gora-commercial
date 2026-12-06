@@ -29,3 +29,11 @@ FILES
   07_GRAPHICS  graphics frame sequences (generated)
   08_MUSIC     original music (gora_music_full.wav) + sfx
   09_WORK      scripts: edit.py (timeline), music.py, gfx.py, render.py, transcription C3703.txt
+
+IMAGINE: STABILIZARE + ECHILIBRARE CULOARE (v2)
+  analyze.py   measures every clip: camera shake (jitter >1.5 Hz), exposure, colour -> analysis.json
+  shotplan.py  H|V  shows the shake of each shot in the edit + the steadiest window of the clip
+  grade.py     H|V  per-shot colour balance (white balance on the white film/fabric, black/white points,
+               exposure, saturation) -> grade_H/V.json + before/after sheet grade_H/V.jpg
+  render.py    stabilises (vidstab) every handheld shot and keeps the result ONLY if it
+               measures steadier than the original (vidstab gets worse when people / film in the wind fill the frame)
