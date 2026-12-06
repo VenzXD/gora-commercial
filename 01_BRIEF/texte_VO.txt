@@ -1,0 +1,13 @@
+GORA: voiceover texts (from the sheet). Record each one as a separate file: 04_AUDIO\vo1.wav ... vo4.wav
+
+vo1 (INTRO, ~17 s):
+Schimbările climatice și fenomenele meteorologice extreme îi determină pe agricultori să caute soluții tot mai eficiente pentru protejarea culturilor. GORA Technology Group este o companie autohtonă, cu fabrică de producere în Strășeni, care dezvoltă sere și sisteme de protecție pentru vii și livezi.
+
+vo2 (~11 s):
+Pe lângă sistemele de protecție, compania produce și sere retractabile, al căror acoperiș se deschide complet. Acestea permit cultivarea pomilor și arbuștilor fructiferi în extrasezon.
+
+vo3 (~17 s):
+Sistemele pot integra și alte echipamente, precum ecrane termice, senzori, stații meteo și instalații pentru automatizare. Reprezentanții companiei spun că soluțiile sunt concepute în funcție de riscurile și necesitățile fiecărui fermier. Producătorul oferă, de asemenea, garanție, piese de schimb și servicii de mentenanță.
+
+vo4 (OUTRO, ~8 s):
+Compania activează pe piață de trei ani și continuă să dezvolte tehnologii adaptate condițiilor agricole din Republica Moldova.

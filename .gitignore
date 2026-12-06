@@ -1,0 +1,9 @@
+02_FOOTAGE/
+10_EXPORT/*.mp4
+08_MUSIC/gora_music_full.wav
+07_GRAPHICS/gfx_*/
+09_WORK/render_*/
+09_WORK/__pycache__/
+09_WORK/*.wav
+09_WORK/sheets/*_tmp.jpg
+04_AUDIO/*.wav

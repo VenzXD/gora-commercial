@@ -1,0 +1,31 @@
+GORA TECHNOLOGY GROUP: COMERCIAL (2 versiuni)
+==============================================
+
+EXPORT (10_EXPORT)
+  GORA_comercial_ORIZONTAL_16x9.mp4   1920x1080 25p, H.264 20 Mb/s, audio -23 LUFS (TV)
+  GORA_comercial_VERTICAL_9x16.mp4    1080x1920 25p, H.264 14 Mb/s, audio -14 LUFS (social), with captions
+
+STRUCTURE (from the sheet), duration 3:34
+  0:00  Logo opening (aerial shot)
+  0:04  VO 1 / INTRO        (17 s slot)   chips: "Protecție împotriva fenomenelor extreme", "Fabrică de producere în Strășeni"
+  0:21  SOUNDBITE 1  C3703 00:24-01:12   lower third: Grigore Munteanu, Reprezentant Gora Technology Group
+  1:09  VO 2                (11 s slot)   chip: "Sere retractabile"
+  1:20  SOUNDBITE 2  C3703 04:53-06:04
+  2:31  VO 3                (17 s slot)   chips: "Sisteme integrate", "Garanție · Piese de schimb · Mentenanță"
+  2:48  SOUNDBITE 3  C3703 06:41-07:14   card: "de la 10 €/m²"
+  3:20  VO 4 / OUTRO        (8 s slot)    chip: "De 3 ani pe piață"
+  3:28  End card: logo, gora.md, +373 799 66 599
+
+VOICEOVER (LATER)
+  The VO slots currently contain b-roll + music. When the voice is recorded:
+  1. Save the 4 texts as separate files in 04_AUDIO:  vo1.wav  vo2.wav  vo3.wav  vo4.wav
+     (texts are in 01_BRIEF and 09_WORK/edit.py, VO_TEXT)
+  2. Re-run the render (09_WORK\go.bat). The voice enters automatically 0.3 s after the
+     start of each slot, and the music drops under the voice by itself.
+  If a recording is longer than its slot, change VO_LEN in 09_WORK/edit.py.
+
+FILES
+  03_BRAND     gora.md logo (svg + png color/white)
+  07_GRAPHICS  graphics frame sequences (generated)
+  08_MUSIC     original music (gora_music_full.wav) + sfx
+  09_WORK      scripts: edit.py (timeline), music.py, gfx.py, render.py, transcription C3703.txt
