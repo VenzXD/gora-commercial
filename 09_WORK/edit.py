@@ -26,7 +26,17 @@ VO_TEXT = [
 ]
 
 OPEN = 4.0
-VO_LEN = [17.0, 11.0, 17.0, 8.0]
+VO_BASE = [17.0, 11.0, 17.0, 8.0]        # slot lengths the shot / chip offsets were designed for
+# recorded voice-over (makevo.py -> 04_AUDIO/vo1..4.wav + 09_WORK/vo_words.json): slots grow to fit the voice
+import json, wave, math
+VO_WORDS = json.load(open(ROOT + '09_WORK/vo_words.json', encoding='utf-8')) if os.path.exists(ROOT + '09_WORK/vo_words.json') else None
+def _vo_len(k):
+    p = ROOT + f'04_AUDIO/vo{k + 1}.wav'
+    if not os.path.exists(p): return VO_BASE[k]
+    with wave.open(p) as w: d = w.getnframes() / w.getframerate()
+    return max(VO_BASE[k], math.ceil((d + 0.3 + 0.9) * 4) / 4)    # 0.3 s lead-in + ~0.9 s air before the next part
+VO_LEN = [_vo_len(k) for k in range(4)]
+VO_IN = 0.3                                 # voice starts this far into its slot (render.py)
 END = 6.0
 
 def build_segments():
@@ -52,6 +62,17 @@ SEG = {(s['kind'], s.get('i')): s for s in SEGS}
 def sbt(i):  # output start of soundbite i
     return SEG[('sb', i)]['t0']
 
+def V(k, x):      # offset x (designed for VO_BASE) inside VO slot k, stretched to the actual slot length
+    return SEG[('vo', k)]['t0'] + x * VO_LEN[k] / VO_BASE[k]
+
+def W(k, word, default):   # output time of the first word starting with `word` in VO slot k
+    if VO_WORDS:
+        for a, b, t in VO_WORDS[k]:
+            if t.lower().startswith(word.lower()): return SEG[('vo', k)]['t0'] + VO_IN + a
+    return V(k, default)
+
+def vend(k): return SEG[('vo', k)]['t1']
+
 # ---- shot list ----------------------------------------------------------
 # Each shot: (t_end, spec). Shots run back to back from 0.
 # spec keys:
@@ -69,10 +90,10 @@ def shots():
      # OPEN (logo reveal over aerial)
      (OPEN,      dict(s='DJI_20261001140516_0003', i=140, cy=.5, cy2=.42)),
      # VO1
-     (v0+3.5,    dict(s='DJI_20261001131420_0001', i=90, cy=.55, cy2=.47)),
-     (v0+6.5,    dict(s='A75_C2242', i=1, cy=.30, cy2=.38)),
-     (v0+9.5,    dict(s='A75_C2243', i=4.5, cy=.45, cy2=.52)),
-     (v0+13.0,   dict(s='A75_C2270', i=1.5, cy=.45, cy2=.38)),          # installation rig (producer)
+     (V(0, 3.5),    dict(s='DJI_20261001131420_0001', i=90, cy=.55, cy2=.47)),
+     (V(0, 6.5),    dict(s='A75_C2242', i=1, cy=.30, cy2=.38)),
+     (V(0, 9.5),    dict(s='A75_C2243', i=4.5, cy=.45, cy2=.52)),
+     (V(0, 13.0),   dict(s='A75_C2270', i=1.5, cy=.45, cy2=.38)),          # installation rig (producer)
      (s0,        dict(s='A75_C2238', i=.5, cy=.42, cy2=.36)),
      # SB1
      (s0+7.0,    dict(s='INT')),
@@ -86,8 +107,8 @@ def shots():
      (s0+44.3,   dict(s='A75_C2256', i=1, cy=.40, cy2=.48)),
      (v1,        dict(s='A75_C2261', i=1.5, cy=.55, cy2=.48)),
      # VO2: retractable greenhouses
-     (v1+3.75,   dict(s='A75_C2241', i=3.75, cy=.35, cy2=.45)),
-     (v1+7.35,   dict(s='A75_C2240', i=5.25, cy=.40, cy2=.32)),
+     (V(1, 3.75),   dict(s='A75_C2241', i=3.75, cy=.35, cy2=.45)),
+     (V(1, 7.35),   dict(s='A75_C2240', i=5.25, cy=.40, cy2=.32)),
      (s1,        dict(s='A75_C2260', i=1.5, cy=.55, cy2=.62)),
      # SB2
      (s1+6.25,   dict(s='INT')),
@@ -107,10 +128,10 @@ def shots():
      (s1+67.25,  dict(s='DJI_20261001131744_0002', i=85, cy=.45, cy2=.38)),
      (v2,        dict(s='INT')),
      # VO3: integrated equipment + warranty/service
-     (v2+3.5,    dict(s='A75_C2264', i=3.75, cy=.35, cy2=.45)),
-     (v2+7.0,    dict(s='A75_C2236', i=1, cy=.62, cy2=.55)),
-     (v2+10.5,   dict(s='A75_C2268', i=8, cy=.45, cy2=.40, V=dict(s='A75_C2277', i=3.75))),   # with the installation rig
-     (v2+13.7,   dict(s='A75_C2273', i=1, cy=.55, cy2=.48)),
+     (V(2, 3.5),    dict(s='A75_C2264', i=3.75, cy=.35, cy2=.45)),
+     (V(2, 7.0),    dict(s='A75_C2236', i=1, cy=.62, cy2=.55)),
+     (V(2, 10.5),   dict(s='A75_C2268', i=8, cy=.45, cy2=.40, V=dict(s='A75_C2277', i=3.75))),   # with the installation rig
+     (V(2, 13.7),   dict(s='A75_C2273', i=1, cy=.55, cy2=.48)),
      (s2,        dict(s='A75_C2271', i=1, cy=.45, cy2=.52)),
      # SB3: price
      (s2+7.6,    dict(s='INT')),
@@ -120,7 +141,7 @@ def shots():
      (s2+26.3,   dict(s='A75_C2239', i=1, cy=.45, cy2=.38)),
      (v3,        dict(s='INT')),
      # OUTRO
-     (v3+4.0,    dict(s='DJI_20261001141119_0005', i=25, cy=.5, cy2=.58)),
+     (V(3, 4.0),    dict(s='DJI_20261001141119_0005', i=25, cy=.5, cy2=.58)),
      (e0,        dict(s='DJI_20261001155551_0006', i=33, cy=.5, cy2=.42)),
      # END CARD
      (TOTAL,     dict(s='DJI_20261001140516_0003', i=160, cy=.5, cy2=.46, blur=True)),
@@ -139,15 +160,15 @@ def cues():
     e0 = SEG[('end', None)]['t0']
     return [
      dict(kind='open', t0=0.0, t1=OPEN),
-     dict(kind='chip', t0=v0+0.6,  t1=v0+7.6,  label='SOLUȚII PENTRU FERMIERI', text='Protecție împotriva fenomenelor extreme'),
-     dict(kind='chip', t0=v0+9.6,  t1=v0+16.4, label='PRODUCĂTOR AUTOHTON', text='Fabrică de producere în Strășeni'),
+     dict(kind='chip', t0=V(0, 0.6),  t1=W(0, 'Gora', 9.0) - 0.5,  label='SOLUȚII PENTRU FERMIERI', text='Protecție împotriva fenomenelor extreme'),
+     dict(kind='chip', t0=W(0, 'Gora', 9.6),  t1=vend(0) - 0.6, label='PRODUCĂTOR AUTOHTON', text='Fabrică de producere în Strășeni'),
      dict(kind='lower', t0=s0+0.6, t1=s0+6.4, name='Grigore Munteanu', title='Reprezentant Gora Technology Group'),
-     dict(kind='chip', t0=v1+0.6,  t1=v1+10.4, label='SERE RETRACTABILE', text='Acoperiș care se deschide complet'),
+     dict(kind='chip', t0=V(1, 0.6),  t1=vend(1) - 0.6, label='SERE RETRACTABILE', text='Acoperiș care se deschide complet'),
      dict(kind='lower', t0=s1+0.5, t1=s1+5.6, name='Grigore Munteanu', title='Reprezentant Gora Technology Group'),
-     dict(kind='chip', t0=v2+0.6,  t1=v2+8.2,  label='SISTEME INTEGRATE', text='Ecrane termice · Senzori · Stații meteo · Automatizare'),
-     dict(kind='chip', t0=v2+9.2,  t1=v2+16.4, label='SUPORT COMPLET', text='Garanție · Piese de schimb · Mentenanță'),
+     dict(kind='chip', t0=V(2, 0.6),  t1=W(2, 'Reprezentan', 8.2) + 0.6,  label='SISTEME INTEGRATE', text='Ecrane termice · Senzori · Stații meteo · Automatizare'),
+     dict(kind='chip', t0=W(2, 'Produc', 9.2) - 0.1,  t1=vend(2) - 0.6, label='SUPORT COMPLET', text='Garanție · Piese de schimb · Mentenanță'),
      dict(kind='price', t0=s2+2.6, t1=s2+8.6),
-     dict(kind='chip', t0=v3+0.5,  t1=v3+7.6,  label='DE 3 ANI PE PIAȚĂ', text='Tehnologii adaptate agriculturii din Moldova'),
+     dict(kind='chip', t0=V(3, 0.5),  t1=vend(3) - 0.4,  label='DE 3 ANI PE PIAȚĂ', text='Tehnologii adaptate agriculturii din Moldova'),
      dict(kind='end', t0=e0, t1=TOTAL),
     ]
 
@@ -171,6 +192,9 @@ FIX = [
  (('antigrindină,',), ('anti-grindină,',)),
  (('antiploaie.',), ('anti-ploaie.',)),
  (('Și', 'totodată'), ('Și', 'totodată')),
+ (('strășeni,',), ('Strășeni,',)),
+ (('Gora',), ('GORA',)),
+ (('adapte',), ('adaptate',)),
 ]
 
 if __name__ == '__main__':

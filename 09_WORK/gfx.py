@@ -2,7 +2,7 @@
 # usage: gfx.py H|V
 import sys, os, json, math, shutil
 sys.path.insert(0, 'D:/agro-work/commercial/09_WORK')
-from edit import CUES, SEGS, TOTAL, FPS, ROOT, SB, FIX, sbt
+from edit import CUES, SEGS, SEG, TOTAL, FPS, ROOT, SB, FIX, sbt, VO_WORDS, VO_IN
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 VER = sys.argv[1]
@@ -348,7 +348,11 @@ HL = {'10', 'euro', 'brevetat,', 'retractabil,', 'retractabil', 'inovativ', 'șg
 def build_captions():
     words = json.load(open(ROOT + '09_WORK/sb_words.json', encoding='utf-8'))
     caps = []
-    for i, ws in enumerate(words):
+    # groups: (words in source time, output time of source t=s0, s0, s1)
+    groups = [(ws, sbt(i), SB[i][0], SB[i][1]) for i, ws in enumerate(words)]
+    for k, ws in enumerate(VO_WORDS or []):          # recorded voice-over: word times are relative to vo{k}.wav
+        groups.append((ws, SEG[('vo', k)]['t0'] + VO_IN, 0.0, ws[-1][1] + 0.3))
+    for ws, T0, s0, s1 in groups:
         toks = [[a, b, t] for a, b, t in ws if t]
         # apply fixes
         k = 0; fixed = []
@@ -362,7 +366,6 @@ def build_captions():
                     for j, nw in enumerate(new): fixed.append([a + j * step, a + (j + 1) * step, nw])
                     k += n; done = True; break
             if not done: fixed.append(toks[k]); k += 1
-        s0, s1 = SB[i]; T0 = sbt(i)
         fixed = [w for w in fixed if s0 - 0.6 <= w[0] < s1]
         # chunk
         chunk = []
@@ -378,7 +381,8 @@ def build_captions():
                 flush(); chunk = []
         flush()
     # timing: show until next caption (max +0.6s gap), clipped to soundbite end
-    sb_ends = [sbt(i) + SB[i][1] - SB[i][0] for i in range(3)]
+    caps.sort(key=lambda c: c[0])
+    sb_ends = sorted(T0 + s1 - s0 for ws, T0, s0, s1 in groups)
     for k, c in enumerate(caps):
         end_lim = min([e for e in sb_ends if e >= c[0] - 0.01] or [c[1]])
         nxt = caps[k + 1][0] if k + 1 < len(caps) else 1e9

@@ -9,3 +9,5 @@
 04_AUDIO/*.wav
 09_WORK/*.log
 09_WORK/go2.*
+04_AUDIO/vo_source/*.wav
+09_WORK/go_vo.log
